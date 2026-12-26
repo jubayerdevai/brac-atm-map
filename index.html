@@ -693,6 +693,7 @@ li .pick{display:contents}
 .cash .n{background:var(--cash)}
 .t{all:unset;cursor:pointer;display:block}.t:focus-visible{outline:3px solid #7aa2ff}
 .t b{display:block;font-weight:650}.t span{display:block;font-size:14px;color:var(--mute);overflow-wrap:anywhere}
+@media(prefers-color-scheme:dark){.leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.95) contrast(.9)}}
 .t em{font-style:normal;font-size:13px;font-weight:600;color:light-dark(#b80d4d,#ff8fb4)}
 .r{text-align:right;font-variant-numeric:tabular-nums}.r strong{display:block;font-size:17px;white-space:nowrap}
 .go{display:inline-flex;align-items:center;min-height:40px;padding:0 12px;border-radius:10px;background:var(--atm);color:#fff;text-decoration:none;font-weight:600;font-size:14px;margin-top:4px}
@@ -716,7 +717,7 @@ li .pick{display:contents}
 <ol id="list"></ol><button id="more" type="button">Show more</button>
 <p class="note">Distances are straight-line. Booths move and run out of cash, so call BRAC Bank on <a href="tel:16221">16221</a> before a long trip.</p>
 <p class="note">Pins and cash deposit tags come from public listings and Google Maps, read on 26 December 2026. No pin was found for five booths: Uttara Sectors 10, 12 and 14, Wari (Folder Street) and Dayaganj.</p>
-<p class="note">Your location stays in this browser. Only the map pictures are loaded from CARTO or OpenStreetMap. This is a personal page, not made by BRAC Bank.</p>
+<p class="note">Your location stays in this browser. Only the map pictures are loaded from OpenStreetMap. This is a personal page, not made by BRAC Bank.</p>
 </section>
 <noscript><p style="padding:16px">This page needs JavaScript. Open it in Safari or Chrome.</p></noscript>
 <script>/* @preserve
@@ -886,10 +887,7 @@ const CENTRE=[23.7806,90.4070],PAGE=12;
 const s={me:null,follow:true,first:true,cash:false,q:'',show:PAGE,watch:null,manual:false,last:null};
 const map=L.map('map',{zoomControl:false}).setView(CENTRE,12);
 L.control.zoom({position:'topright'}).addTo(map);
-const dark=matchMedia('(prefers-color-scheme: dark)').matches;
-const carto=L.tileLayer(`https://{s}.basemaps.cartocdn.com/${dark?'dark_all':'rastertiles/voyager'}/{z}/{x}/{y}{r}.png`,{maxZoom:20,subdomains:'abcd',attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'}).addTo(map);
-let bad=0;                                            // CARTO down or blocked: fall back to OpenStreetMap
-carto.on('tileerror',()=>{if(++bad===4){carto.remove();L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map)}});
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,referrerPolicy:'strict-origin-when-cross-origin',attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
 const go=a=>`https://www.google.com/maps/dir/?api=1&destination=${a[2]},${a[3]}`;
 const metres=a=>map.distance(s.me,[a[2],a[3]]);
 const far=m=>m<950?Math.round(m/10)*10+' m':(m/1000).toFixed(m<9950?1:0)+' km';
